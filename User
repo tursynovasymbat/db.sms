@@ -1,0 +1,34 @@
+package entities;
+
+public class User {
+    private int id;
+    private String firstname;
+    private String last_name;
+    private int grade;
+    private String gender;
+
+    public User() {}
+
+    public User(String firstname, String last_name, int grade, String gender) {
+        this.firstname = firstname;
+        this.last_name = last_name;
+        this.grade = grade;
+        this.gender = gender;
+    }
+    public User(int id, String firstname, String last_name, int grade, String gender) {
+        this.id = id;
+        this.firstname = firstname;
+        this.last_name = last_name;
+        this.grade = grade;
+        this.gender = gender;
+    }
+    @Override
+    public String toString() {
+        return id + " " + firstname + " " + last_name + " " + grade + " " + gender;
+    }
+    public int getId() { return id; }
+    public String getFirstname() { return firstname; }
+    public String getLast_name() { return last_name; }
+    public int getGrade() { return grade; }
+    public String getGender() { return gender; }
+}
