@@ -1,0 +1,72 @@
+import entities.User;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class UserRepository {
+
+    public List<User> getAllUsers() {
+        List<User> users = new ArrayList<>();
+        try {
+            Connection con = DB.connect();
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM users");
+
+            while (rs.next()) {
+                users.add(new User(
+                        rs.getInt("user_id"),
+                        rs.getString("firstname"),
+                        rs.getString("last_name"),
+                        rs.getInt("grade"),
+                        rs.getString("gender")
+                ));
+            }
+            con.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
+
+    public User getUserById(int id) {
+        try {
+            Connection con = DB.connect();
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery(
+                    "SELECT * FROM users WHERE user_id = " + id
+            );
+
+            if (rs.next()) {
+                return new User(
+                        rs.getInt("user_id"),
+                        rs.getString("firstname"),
+                        rs.getString("last_name"),
+                        rs.getInt("grade"),
+                        rs.getString("gender")
+                );
+            }
+            con.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public void addUser(User user) {
+        try {
+            Connection con = DB.connect();
+            Statement stmt = con.createStatement();
+
+            stmt.executeUpdate(
+                    "INSERT INTO users (firstname, last_name, grade, gender) VALUES ('"
+                            + user.getFirstname() + "', '"
+                            + user.getLast_name() + "', "
+                            + user.getGrade() + ", '"
+                            + user.getGender() + "')"
+            );
+            con.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
