@@ -1,0 +1,74 @@
+import entities.User;
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        UserRepository repo = new UserRepository();
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("Welcome!");
+            System.out.println("1. Get all users");
+            System.out.println("2. Get user by id");
+            System.out.println("3. Create user");
+            System.out.println("0. Exit");
+            System.out.print("Choose option: ");
+            try {
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+
+                if (choice == 1) {
+
+                    for (User u : repo.getAllUsers()) {
+                        System.out.println(u);
+                    }
+
+                } else if (choice == 2) {
+
+                    System.out.print("Enter user id: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+
+                    User user = repo.getUserById(id);
+                    if (user != null) {
+                        System.out.println(user);
+                    } else {
+                        System.out.println("User not found");
+                    }
+
+                } else if (choice == 3) {
+
+                    System.out.print("Firstname: ");
+                    String firstname = scanner.nextLine();
+
+                    System.out.print("Last name: ");
+                    String lastName = scanner.nextLine();
+
+                    System.out.print("Grade: ");
+                    int grade = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Gender (M/F): ");
+                    String gender = scanner.nextLine();
+
+                    repo.addUser(new User(firstname, lastName, grade, gender));
+                    System.out.println("User created!");
+
+                } else if (choice == 0) {
+
+                    System.out.println("Bye!");
+                    break;
+
+                } else {
+                    System.out.println("Wrong option!");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Invalid input. Please try again.");
+                scanner.nextLine();
+            }
+        }
+    }
+}
